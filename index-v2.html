@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autodarts.eu – European Fan Community</title>
+    <meta name="description" content="Independent, non-commercial European fan community for Autodarts players. Setup guides, DIY camera tips, FAQ, and community resources.">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --border: #334155;
+            --warning-bg: rgba(245, 158, 11, 0.1);
+            --warning-border: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .top-notice {
+            background-color: #020617;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .top-notice strong {
+            color: var(--text-main);
+        }
+
+        header {
+            padding: 60px 0 40px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(16, 185, 129, 0.15);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #020617;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-muted);
+        }
+
+        section {
+            padding: 50px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        .card-link:hover {
+            text-decoration: underline;
+        }
+
+        .guide-article {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            margin-top: 20px;
+        }
+
+        .guide-list {
+            margin: 16px 0 24px 20px;
+            color: var(--text-muted);
+        }
+
+        .guide-list li {
+            margin-bottom: 10px;
+        }
+
+        .guide-list strong {
+            color: var(--text-main);
+        }
+
+        .tip-box {
+            background-color: var(--warning-bg);
+            border-left: 4px solid var(--warning-border);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 20px;
+        }
+
+        .tip-box p {
+            margin: 0;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .faq-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+        }
+
+        .faq-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .faq-item p {
+            margin-bottom: 0;
+        }
+
+        .contact-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-top: 20px;
+        }
+
+        .contact-email {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        .contact-email:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: left;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .disclaimer-box {
+            background-color: #020617;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .disclaimer-box strong {
+            color: var(--text-main);
+        }
+
+        .copyright {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.9rem;
+            }
+            .guide-article {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-notice">
+        <strong>Unofficial Fan Site:</strong> Autodarts.eu is an independent, non-commercial community hub and is not affiliated with Autodarts GmbH or Winmau.
+    </div>
+
+    <header>
+        <div class="container">
+            <span class="badge">European Darts Community</span>
+            <h1>Autodarts.eu Fan Hub</h1>
+            <p class="subtitle">
+                Created by players, for players. Explore community setup guides, DIY 3-camera tips, lighting advice, and connect with darts enthusiasts across Europe.
+            </p>
+            <div class="cta-group">
+                <a href="https://play.autodarts.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Official App (play.autodarts.io)</a>
+                <a href="https://discord.com/invite/autodarts" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Join Official Discord</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section>
+            <h2>What You Will Find Here</h2>
+            <p>Whether you use mobile Lens scoring, official hardware, or a custom DIY camera rig, this community portal helps you get the most accurate dart detection possible.</p>
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <h3>DIY Camera Setups</h3>
+                        <p>Community-tested recommendations for webcam models, mounting arm distances, and USB hub bandwidth management.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div>
+                        <h3>Shadow-Free Lighting</h3>
+                        <p>How to position 360° LED rings to eliminate dart shadows and prevent glare on metal number rings.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div>
+                        <h3>Calibration &amp; Fixes</h3>
+                        <p>Step-by-step troubleshooting for bounce-outs, wire reflections, and maintaining rock-solid camera calibration.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="diy-guide">
+            <h2>Community Guide: DIY 3-Camera Setup &amp; Lighting Tips</h2>
+            <p>Building your own 3-camera setup is a popular project in the Autodarts community. Follow these key principles to achieve reliable scoring accuracy:</p>
+
+            <div class="guide-article">
+                <h3>1. Camera Placement &amp; Angles</h3>
+                <ul class="guide-list">
+                    <li><strong>120-Degree Spacing:</strong> Mount your three cameras evenly around the board (for example, at the 12 o'clock, 4 o'clock, and 8 o'clock positions) so every segment is covered from multiple angles.</li>
+                    <li><strong>Optimal Distance:</strong> Position the camera lenses roughly 35 to 45 cm away from the dartboard surface, angled inward toward the bullseye.</li>
+                    <li><strong>Rigid Mounting:</strong> Ensure camera arms do not vibrate when darts hit the board. Movement after calibration is the most common cause of misreads.</li>
+                </ul>
+
+                <h3>2. Lighting &amp; Glare Prevention</h3>
+                <ul class="guide-list">
+                    <li><strong>360° LED Surround:</strong> A full-circle LED light ring eliminates harsh shadows cast by darts already stuck in the board.</li>
+                    <li><strong>Diffused Light:</strong> Use a milky/frosted LED diffuser cover to reduce bright reflections on the metallic spider wire and glossy dart flights.</li>
+                    <li><strong>Room Lighting:</strong> Avoid strong direct sunlight or bright spotlights hitting the board from behind the thrower.</li>
+                </ul>
+
+                <h3>3. USB Bandwidth &amp; Software</h3>
+                <ul class="guide-list">
+                    <li><strong>Powered USB Hub:</strong> Three HD webcams require significant power and data bandwidth. Use a quality powered USB 3.0 hub or connect cameras across separate USB controllers on your PC or Raspberry Pi.</li>
+                    <li><strong>Resolution &amp; FPS:</strong> Start with 640x480 or 800x600 at 30–60 FPS. Higher resolutions are rarely needed and only increase CPU load.</li>
+                </ul>
+
+                <div class="tip-box">
+                    <p><strong>Community Pro Tip:</strong> Whenever you rotate your sisal dartboard to extend its lifespan, remember to run a quick recalibration in the Autodarts client before starting an online match.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <h2>Frequently Asked Questions (Beginner FAQ)</h2>
+            <div class="faq-item">
+                <h3>Do I need expensive cameras to start playing?</h3>
+                <p>No. You can start immediately using just your smartphone or tablet camera via the official Lens feature, or build a budget DIY rig using three basic USB webcams (720p or 1080p) with wide-angle lenses.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Why does the system occasionally misread a dart?</h3>
+                <p>Most misreads are caused by harsh shadows, reflections from shiny dart flights, or a camera arm shifting slightly after impact. Adding a diffused 360° LED ring light solves the vast majority of detection issues.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can I run the desktop client on a Raspberry Pi or mini PC?</h3>
+                <p>Yes. Many community members run the Autodarts desktop client on a Raspberry Pi 4/5 or a compact mini PC mounted near their dartboard setup, while viewing the scoreboard on a tablet or monitor.</p>
+            </div>
+        </section>
+
+        <section id="resources">
+            <h2>Official Autodarts Resources</h2>
+            <p>Looking for downloads, official documentation, or the global player community? Use these direct links to the official platforms operated by Autodarts GmbH:</p>
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <h3>Official Web Client</h3>
+                        <p>Start a solo match, play against bots, or join online matchmaking directly in your browser.</p>
+                    </div>
+                    <a href="https://play.autodarts.io" target="_blank" rel="noopener noreferrer" class="card-link">Open play.autodarts.io &rarr;</a>
+                </div>
+                <div class="card">
+                    <div>
+                        <h3>Official Documentation</h3>
+                        <p>Read the official hardware requirements, desktop client installation steps, and technical FAQ.</p>
+                    </div>
+                    <a href="https://docs.autodarts.io" target="_blank" rel="noopener noreferrer" class="card-link">Read docs.autodarts.io &rarr;</a>
+                </div>
+                <div class="card">
+                    <div>
+                        <h3>Official Website</h3>
+                        <p>Learn more about official Autodarts X hardware, Lens mobile scoring, and subscription plans.</p>
+                    </div>
+                    <a href="https://autodarts.io" target="_blank" rel="noopener noreferrer" class="card-link">Visit autodarts.io &rarr;</a>
+                </div>
+                <div class="card">
+                    <div>
+                        <h3>Official Discord Server</h3>
+                        <p>Connect with 45,000+ players worldwide, get live setup help, and join community tournaments.</p>
+                    </div>
+                    <a href="https://discord.com/invite/autodarts" target="_blank" rel="noopener noreferrer" class="card-link">Join Discord Community &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Fan Site Maintainer</h2>
+            <div class="contact-box">
+                <p>Have a setup tip to share, found an error in our community guides, or want to suggest an upcoming European amateur tournament? Feel free to reach out to the maintainer of this fan portal:</p>
+                <p style="margin-bottom: 0;"><strong>Email:</strong> <a href="mailto:marek@pitra.sk" class="contact-email">marek@pitra.sk</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="disclaimer-box">
+                <strong>Legal Disclaimer:</strong> Autodarts.eu is an independent, non-commercial fan website maintained by Marek Pitra (<a href="mailto:marek@pitra.sk" style="color: var(--accent); text-decoration: none;">marek@pitra.sk</a>) and is <strong>not</strong> affiliated with, endorsed by, sponsored by, or officially connected to <strong>Autodarts GmbH</strong>, <strong>Winmau</strong>, or <strong>Nodor International</strong>. All product names, trademarks, and registered trademarks (including <em>Autodarts</em> and <em>Winmau</em>) are the property of their respective owners and are used on this website strictly for informational and identification purposes within the fan community. This website generates no commercial revenue and sells no products or services.
+            </div>
+            <p class="copyright">&copy; 2026 Autodarts.eu Fan Community. Non-commercial informational project.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
